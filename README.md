@@ -8,6 +8,7 @@ I’m a senior at the University of Washington applying to M.S. programs with a 
 
 - [Five-transistor CMOS OTA (PDF)](cmos-ota.pdf) — I designed and simulated a 1.5 V amplifier in Cadence Virtuoso. It delivered 1.009 Vpp at 100 MHz into a 2 pF load in simulation.
 - [AC-DC boost converter (PDF)](ac-dc-boost-converter.pdf) — Our team measured an adjustable 9.60–20.63 V output with 20–50 mV of ripple.
+- [Line-following robot (PDF)](line-following-robot.pdf) — Our team’s robot completed the track in 47.75 seconds using a photoresistor array and PID control.
 
 ## Digital hardware
 

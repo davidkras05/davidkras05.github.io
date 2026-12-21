@@ -11,8 +11,26 @@ figure{margin:0;background:#0d151e;border:1px solid #29394a;border-radius:12px;o
 .hero{min-height:0;padding:64px 0;grid-template-columns:44% 53%}
 .lineup,.plots,.metrics p,#documents a{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .lineup{padding:15px 18px}.lineup small{font-size:10px}
-#plot{display:block;width:100%;aspect-ratio:2.05;object-fit:contain;background:black;cursor:zoom-in}
-.plots{justify-content:center;padding:9px;gap:4px}
+
+#gallery{background:#0e1721}
+#stage{display:block;position:relative;aspect-ratio:1.83;background:#03070a;cursor:zoom-in;overflow:hidden}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .55s ease}
+#stage img.active{opacity:1}
+#stage .photo{object-fit:cover;object-position:50% 56%}
+#stage .circuit{background:#c0c0c0}
+#gallery figcaption{font:15px/1.45 Arial,sans-serif;color:#d6e1ec;margin:15px 18px 4px;min-height:3em;text-align:left;letter-spacing:0}
+#gallery .lineup small{display:inline;white-space:nowrap}
+.controls{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 10px;gap:8px}
+.controls button{background:transparent;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:38px;padding:0 8px;gap:6px;color:#c4d4df}
+.controls button:hover{background:#1c3140;color:white}
+.controls button:focus-visible,#stage:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.controls svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.controls nav{gap:0}
+#dots{display:flex;gap:5px;flex:1;max-width:155px}
+#dots i{height:3px;flex:1;background:#364756;border-radius:5px}
+#dots i.active{background:var(--mint)}
+@media(max-width:480px){#gallery .lineup{padding:12px}#gallery .label{font-size:11px;letter-spacing:.5px}#gallery figcaption{font-size:14px;min-height:4.4em;margin:12px 12px 0}.controls{padding:3px 5px 6px}}
+@media(prefers-reduced-motion:reduce){#stage img{transition:none}}
 button{cursor:pointer;color:#b8c9db;background:none;border:0;font:14px Arial;padding:10px 16px;border-radius:6px}
 button[aria-pressed=true],button:hover{background:#163531;color:var(--mint)}
 #documents{display:grid;grid-template-columns:1fr 1.3fr .8fr;border-block:1px solid var(--edge);padding:18px 0}
@@ -34,9 +52,21 @@ button[aria-pressed=true],button:hover{background:#163531;color:var(--mint)}
 <h1>David Kras<em>.</em></h1>
 <p class="intro">I’m an electrical and computer engineering senior at UW Seattle focused on analog IC design, mixed-signal circuits and RF hardware.</p>
 <div class="actions"><a href="David-Kras-Resume.pdf" target="_blank" rel="noopener">View résumé <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a><a href="#projects">Projects ↓</a></div></div>
-<figure><div class="lineup"><span class="label">Five-transistor CMOS OTA</span><small>Cadence Virtuoso</small></div>
-<a id="zoom" href="ota-schematic.png" target="_blank" rel="noopener"><img id="plot" src="ota-schematic.png" alt="Five-transistor OTA schematic with DC operating points. Open full size."></a>
-<div class="plots" role="group" aria-label="OTA report figures"><button aria-pressed="true" data-img="ota-schematic.png" data-alt="Five-transistor OTA schematic with DC operating points">Schematic</button><button aria-pressed="false" data-img="ota-gain.png" data-alt="Open-loop gain against frequency, with unity gain near 794 MHz">AC gain</button><button aria-pressed="false" data-img="ota-transient.jpg" data-alt="Inverting amplifier input and output at 100 MHz">Transient</button></div>
+<figure id="gallery" aria-label="Project figures" aria-roledescription="carousel">
+<div class="lineup"><span id="project" class="label">CMOS OTA</span><small id="num">01 / 06</small></div>
+<a id="stage" href="ota-schematic.png" target="_blank" rel="noopener" aria-label="Open full-size figure" aria-describedby="caption">
+<img src="ota-schematic.png" data-project="CMOS OTA" alt="Cadence schematic of my five-transistor amplifier with DC operating points." class=" active" aria-hidden="false">
+<img src="boost-prototype.jpg" data-project="AC-DC boost converter" alt="Our breadboard prototype with the NE555 timer and transistor-switched boost stage." class="photo " aria-hidden="true">
+<img src="ota-transient.jpg" data-project="CMOS OTA" alt="At 100 MHz, a 250 mVpp input produced a 1.009 Vpp output in closed-loop simulation." class=" " aria-hidden="true">
+<img src="boost-schematic.png" data-project="AC-DC boost converter" alt="LTspice schematic showing the bridge rectifier, adjustable timer and boost stage." class="circuit " aria-hidden="true">
+<img src="ota-gain.png" data-project="CMOS OTA" alt="The simulated open-loop gain starts at 21.88 dB and reaches unity at 794 MHz." class=" " aria-hidden="true">
+<img src="boost-scope.jpg" data-project="AC-DC boost converter" alt="Oscilloscope trace of the converter output with a 20 kΩ load on the bench." class=" " aria-hidden="true"></a>
+<figcaption id="caption" aria-live="off">Cadence schematic of my five-transistor amplifier with DC operating points.</figcaption>
+<div class="controls">
+<button id="toggle" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v14M13 3v14"/></svg><span>Pause</span></button>
+<div id="dots" aria-hidden="true"></div>
+<nav aria-label="Slideshow"><button id="prev" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button>
+<button id="next" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button></nav></div>
 </figure></section>
 <section id="documents" aria-label="Documents"><a href="cmos-ota.pdf" target="_blank" rel="noopener">CMOS OTA report <small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></small></a><a href="ac-dc-boost-converter.pdf" target="_blank" rel="noopener">AC-DC boost converter report <small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></small></a><a href="David-Kras-Resume.pdf" target="_blank" rel="noopener">Résumé <small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></small></a></section>
 <section id="projects"><div class="line"><h2>Selected projects</h2><small>2025 — 2027</small></div>
@@ -57,10 +87,43 @@ button[aria-pressed=true],button:hover{background:#163531;color:var(--mint)}
 <div class="label">Tools</div><p>Cadence Virtuoso, LTspice, KiCad, Altium Designer, SystemVerilog, Quartus, ModelSim, Python and C</p></div></section></main>
 <footer><a href="mailto:david.kras05@gmail.com">david.kras05@gmail.com <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a><a href="https://www.linkedin.com/in/david-kras/">LinkedIn <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a><a href="#top">Back to top ↑</a></footer>
 <script>
-const buttons=document.querySelectorAll('.plots button'),plot=document.querySelector('#plot');
-buttons.forEach(btn=>btn.addEventListener('click',()=>{
- buttons.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
- plot.src=btn.dataset.img;plot.alt=btn.dataset.alt+'. Open full size.';
- document.querySelector('#zoom').href=btn.dataset.img;
-}));
+const byId=id=>document.getElementById(id);
+const stage=byId('stage'),slides=[...stage.querySelectorAll('img')],toggle=byId('toggle');
+const dots=slides.map(()=>byId('dots').appendChild(document.createElement('i')));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0,playing=!motion.matches,timer;
+const fmt=n=>String(n).padStart(2,'0');
+function schedule(){
+ clearTimeout(timer);
+ if(playing&&!document.hidden&&document.activeElement!==stage)
+  timer=setTimeout(()=>show(index+1),5500);
+}
+function show(n){
+ index=(n+slides.length)%slides.length;
+ const current=slides[index];
+ slides.forEach((img,j)=>{
+  img.classList.toggle('active',j===index);
+  img.setAttribute('aria-hidden',String(j!==index));
+  dots[j].classList.toggle('active',j===index);
+ });
+ stage.href=current.src;
+ byId('caption').textContent=current.alt;
+ byId('project').textContent=current.dataset.project;
+ byId('num').textContent=fmt(index+1)+' / '+fmt(slides.length);
+ schedule();
+}
+function play(on){
+ playing=on;
+ toggle.querySelector('span').textContent=on?'Pause':'Play';
+ toggle.querySelector('path').setAttribute('d',on?'M7 3v14M13 3v14':'M5 3l11 7-11 7z');
+ byId('caption').setAttribute('aria-live',on?'off':'polite');
+ schedule();
+}
+toggle.onclick=()=>play(!playing);
+byId('prev').onclick=()=>show(index-1);
+byId('next').onclick=()=>show(index+1);
+stage.onfocus=stage.onblur=schedule;
+document.addEventListener('visibilitychange',schedule);
+motion.addEventListener('change',e=>{if(e.matches)play(false)});
+play(playing);show(0);
 </script></html>
